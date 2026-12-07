@@ -44,6 +44,15 @@
       (function () {
         var root = document.documentElement;
         root.classList.add("js");
+        /* 3D intro: held until js/intro.js opens it (failsafe below) */
+        if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+          root.classList.add("is-intro");
+          setTimeout(function () {
+            root.classList.remove("is-intro");
+            var i = document.getElementById("intro");
+            if (i) i.hidden = true;
+          }, 9000);
+        }
         var theme = "dark";
         try {
           theme =
@@ -58,6 +67,76 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- ============ 3D INTRO LOADER (js/intro.js) ============ -->
+    <div
+      class="intro"
+      id="intro"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading portfolio"
+    >
+      <div class="intro-gate intro-gate-l"></div>
+      <div class="intro-gate intro-gate-r"></div>
+
+      <div class="intro-center">
+        <div class="intro-stage" aria-hidden="true">
+          <div class="intro-glow"></div>
+          <div class="intro-world">
+            <span class="intro-ring intro-ring-a"><i></i></span>
+            <span class="intro-ring intro-ring-b"><i></i></span>
+            <div class="intro-cube">
+              <b>&lt;/&gt;</b><b>AH</b><b>{ }</b><b>py</b><b>JS</b><b>#</b>
+              <em></em>
+            </div>
+            <div class="intro-orbit">
+              <div class="intro-orbit-item" style="--i: 0; --y: -0.26">
+                <div class="intro-orbit-face">
+                  <div class="intro-unspin">
+                    <div class="intro-chip"><span>●</span> HTML</div>
+                  </div>
+                </div>
+              </div>
+              <div class="intro-orbit-item" style="--i: 1; --y: 0.12">
+                <div class="intro-orbit-face">
+                  <div class="intro-unspin">
+                    <div class="intro-chip"><span>●</span> CSS</div>
+                  </div>
+                </div>
+              </div>
+              <div class="intro-orbit-item" style="--i: 2; --y: -0.04">
+                <div class="intro-orbit-face">
+                  <div class="intro-unspin">
+                    <div class="intro-chip"><span>●</span> JS</div>
+                  </div>
+                </div>
+              </div>
+              <div class="intro-orbit-item" style="--i: 3; --y: 0.3">
+                <div class="intro-orbit-face">
+                  <div class="intro-unspin">
+                    <div class="intro-chip"><span>●</span> PYTHON</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-eyebrow" aria-hidden="true">Hello, World</div>
+        <div class="intro-title" aria-hidden="true"><span style="--i: 0">A</span><span style="--i: 1">L</span><span style="--i: 2">I</span><span class="dot" style="--i: 3">.</span><span style="--i: 4">H</span><span style="--i: 5">A</span><span style="--i: 6">M</span><span style="--i: 7">Z</span><span style="--i: 8">A</span></div>
+        <div class="intro-sub" aria-hidden="true">
+          Web Developer &amp; Automation Builder
+        </div>
+        <div class="intro-meter" aria-hidden="true">
+          <span class="intro-bar"><i></i></span>
+          <span class="intro-pct">0%</span>
+        </div>
+      </div>
+
+      <button type="button" class="intro-skip" aria-label="Skip intro">
+        Skip →
+      </button>
+    </div>
+
     <div class="bg-layer"></div>
     <div class="bg-grid"></div>
     <div class="bg-noise"></div>
@@ -244,6 +323,22 @@
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- floating text bar -->
+      <div class="hero-marquee-wrap">
+        <div
+          class="hero-marquee glass"
+          role="img"
+          aria-label="CodeWithAli — Web Developer Freelancer"
+        >
+          <div class="marquee-mask">
+            <div class="marquee-track" aria-hidden="true">
+              <div class="marquee-group"><span class="mq-item"><span class="mq-brand">CodeWithAli</span><i></i>Web Developer<i></i>Freelancer<i></i></span><span class="mq-item"><span class="mq-brand">CodeWithAli</span><i></i>Web Developer<i></i>Freelancer<i></i></span><span class="mq-item"><span class="mq-brand">CodeWithAli</span><i></i>Web Developer<i></i>Freelancer<i></i></span></div>
+              <div class="marquee-group"><span class="mq-item"><span class="mq-brand">CodeWithAli</span><i></i>Web Developer<i></i>Freelancer<i></i></span><span class="mq-item"><span class="mq-brand">CodeWithAli</span><i></i>Web Developer<i></i>Freelancer<i></i></span><span class="mq-item"><span class="mq-brand">CodeWithAli</span><i></i>Web Developer<i></i>Freelancer<i></i></span></div>
             </div>
           </div>
         </div>
@@ -1289,6 +1384,7 @@
       </button>
     </div>
 
+    <script src="js/intro.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/sparkles.js" defer></script>
     <script src="js/hero3d.js" defer></script>
